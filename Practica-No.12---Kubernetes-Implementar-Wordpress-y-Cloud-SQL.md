@@ -4,10 +4,12 @@ En esta práctica se muestra cómo implementar Wordpress utilizando Cloud SQL en
 
 
 En Cloud Shell, configura la zona predeterminada para la herramienta de línea de comandos de gcloud:
+
 `gcloud config set compute/zone europe-west3-a`
 
 
 Configura la variable de entorno PROJECT_ID como el ID de tu proyecto de Google Cloud (project-id).
+
 `export PROJECT_ID=<id-proyecto>`
 
 
