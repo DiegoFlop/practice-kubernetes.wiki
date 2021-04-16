@@ -94,6 +94,8 @@ En esta práctica se muestra cómo implementar Wordpress utilizando Cloud SQL en
 
 20. Creamos la base de datos para wordpress:
 
+`kubectl exec $(kubectl get pods | grep -v NAME | awk '{print }') -- apt update`
+
 `kubectl exec $(kubectl get pods | grep -v NAME | awk '{print }') -- apt -y install default-mysql-client`
 
 `kubectl exec $(kubectl get pods | grep -v NAME | awk '{print }') -- mysql -u wordpress -p$(echo $CLOUD_SQL_PASSWORD) -h 127.0.0.1 -P 3306 -e "create database wordpress"`
