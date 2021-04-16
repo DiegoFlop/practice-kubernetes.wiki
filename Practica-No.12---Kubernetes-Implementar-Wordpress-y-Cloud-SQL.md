@@ -118,7 +118,7 @@ Completa la página Información necesaria y, luego, haz clic en Instalar WordPr
 
 Ingresa el nombre de usuario y la contraseña que creaste anteriormente.
 
-## Para la limpieza hacemos lo siguiente:
+### Para la limpieza hacemos lo siguiente:
 
 26. Borra el servicio:
 
