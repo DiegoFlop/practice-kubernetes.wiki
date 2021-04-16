@@ -26,7 +26,7 @@ Establece la variable de entorno WORKING_DIR:
 
 En Cloud Shell, crea un clúster llamado persistent-disk-tutorial que tenga tres nodos:
 
-CLUSTER_NAME=cice-demo-wordpress
+`CLUSTER_NAME=cice-demo-wordpress`
 `gcloud container clusters create $CLUSTER_NAME --num-nodes=3 --enable-autoupgrade --no-enable-basic-auth --no-issue-client-certificate --enable-ip-alias --metadata disable-legacy-endpoints=true`
 
 En Cloud Shell, implementa el archivo de manifiesto:
