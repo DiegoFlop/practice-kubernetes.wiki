@@ -1,7 +1,7 @@
 # Práctica No. 2
 
 1. Haga un Deployment de la siguiente manera:
-* Seis Pod de **Nginx// en su última versión
+* Seis Pod de **nginx** en su última versión
 * Llamelo **"webserver-deploy"**
 * Con HealthCheck a **/**
 * Limitando a **.5 CPU** y **256 MB** cada uno
