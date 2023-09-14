@@ -1,7 +1,7 @@
 # Práctica No. 3
 
 1. Cree un Pod **nginx**
-2. Cree un Pod **busybox** con **sleep infinity** y llamelo **curl**
+2. Cree un Pod **ubuntu** con **sleep infinity**, llamelo **curl** e instale **curl**
 3. Exponga el pod **nginx** cómo **ClusterIP**
 4. Desde el pod **curl** prueba de conexión al pod **nginx** con el comando **curl**
 5. Eliminé el anterior servicio **ClusterIP**
