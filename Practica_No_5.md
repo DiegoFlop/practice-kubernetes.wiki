@@ -10,7 +10,7 @@ DB_PORT=5432
 DB_NAME=school
 ```
 
-2. Crear un pod llamado **pod-webserver** que monte el anterior **Secret** y como fichero en **/etc/** y que creé las variables de entorno creadas en el anterior **ConfigMap***, utilice una imagen **nginx**.
+2. Crear un pod llamado **pod-webserver** que monte el anterior **Secret** como fichero en **/etc/** y que creé las variables de entorno creadas en el anterior **ConfigMap***, utilice una imagen **nginx**.
 
 3. Compruebe resultados.
 
