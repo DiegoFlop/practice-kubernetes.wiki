@@ -2,7 +2,7 @@
 
 1. Crear un **Secret** llamado **credentials** que contenga un **user y password**.
 
-2. Crear un **ConfigMap** que contenga las siguientes variables de entorno:
+2. Crear un **ConfigMap** llamado **config** que contenga las siguientes variables de entorno:
 
 ```bash
 DB_HOST=192.168.1.111
