@@ -8,9 +8,9 @@
 
 4. Extraiga los valores del **WordPress** y guárdalos en un fichero llamado: **values.yaml**.
 
-5. Desinstalé ek **WordPress**.
+5. Desinstalé el **WordPress**.
 
-6. Vuélvelo a instalar utilizando el fichero **values.yaml** anteriormente creado.
+6. Vuélvelo a instalar utilizando esta vez el fichero **values.yaml** anteriormente creado.
 
 7. Vuelva a comprobar la implementación.
 
