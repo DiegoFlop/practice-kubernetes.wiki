@@ -2,7 +2,7 @@
 
 1. Agregar el repo de **bitnami** a **Helm**.
 
-2. Por medio de **Helm** instale un **WordPress** con el **Service** tipo **NodePort** en la verisón de **Chart 15.1.0**
+2. Por medio de **Helm** instale un **WordPress** con el **Service** tipo **NodePort** en la versión de **Chart 15.1.0**
 
 3. Revise el **WordPress**
 
