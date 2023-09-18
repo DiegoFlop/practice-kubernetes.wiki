@@ -17,6 +17,6 @@ helm repo add bitnami https://charts.bitnami.com/bitnami
 
 7. Vuelva a comprobar la implementación.
 
-8. Vuelva a implementar haciendo **RollBack** de la primera versión del histórico y compruebe los cambios.
+8. Haga un **RollBack** de la primera versión del histórico y compruebe los cambios.
 
 9. Elimine todo.
