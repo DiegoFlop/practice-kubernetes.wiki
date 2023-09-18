@@ -1,4 +1,4 @@
-# Práctica No. 6
+# Práctica No. 7
 
 1. Agregar el repo de **bitnami** a **Helm**.
 
