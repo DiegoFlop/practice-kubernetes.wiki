@@ -4,4 +4,5 @@
 4. [Práctica No. 4](https://github.com/alvarolinarescabre/practice-kubernetes/wiki/Practica_No_4)
 5. [Práctica No. 5](https://github.com/alvarolinarescabre/practice-kubernetes/wiki/Practica_No_5)
 6. [Práctica No. 6](https://github.com/alvarolinarescabre/practice-kubernetes/wiki/Practica_No_6)
+7. [Práctica No. 6](https://github.com/alvarolinarescabre/practice-kubernetes/wiki/Practica_No_7)
 
