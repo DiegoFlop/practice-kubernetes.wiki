@@ -4,7 +4,7 @@
 * Seis Pod de **nginx** en su última versión
 * Llamelo **"webserver-deploy"**
 * Con **livenessprobe y readinessprobe a /**
-* Limitando a **.5 CPU** y **256 MB** cada uno
+* Limitando a **500m** CPU y **256Mi** Memory cada uno
 
 2. Cambie la versión a la **imagen 1.19** y revise que se haya aplicado los cambios.
 
