@@ -7,6 +7,6 @@
 5. Eliminé el anterior servicio **ClusterIP**
 6. Ahora Exponga el servicio cómo **NodePort**
 7. Ubique el puerto expuesto
-8. En **Killercoda** haga clic en el menú de la hamburguesa ubicado arriba a la derecha y allí seleccione **Traffic / Ports**, y acceda por el puerto anteriormente ubicado 
+8. En **Killercoda** haga clic en el menú de la hamburguesa ubicado arriba a la derecha (Al lado del contador de tiempo) y allí seleccione **Traffic / Ports**, y acceda por el puerto anteriormente ubicado 
 9. Haga prueba de conexión desde su equipo local
 10. Elimine los pod y los servicios.
