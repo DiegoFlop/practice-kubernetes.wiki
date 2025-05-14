@@ -5,7 +5,7 @@
 helm repo add bitnami https://charts.bitnami.com/bitnami
 ```
 
-2. Por medio de **Helm** instale un **WordPress**. Ejecuta los siguientes comandos:
+2. Por medio de **Helm** instale un **WordPress** con el título personalizado con su nombre:
 
 ```bash
 helm install my-wordpress bitnami/wordpress --set wordpressUsername=admin --set wordpressPassword=Abc123*** --set wordpressBlogName=<su-nombre>
