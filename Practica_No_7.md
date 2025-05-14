@@ -5,7 +5,11 @@
 helm repo add bitnami https://charts.bitnami.com/bitnami
 ```
 
-2. Por medio de **Helm** instale un **WordPress** con el **Ingress** habilitado.
+2. Por medio de **Helm** instale un **WordPress**. Ejecuta los siguientes comandos:
+
+```bash
+helm install my-wordpress bitnami/wordpress --set wordpressUsername=admin --set wordpressPassword=Abc123*** --set wordpressBlogName=<su-nombre>
+```
 
 3. Revise el **WordPress**.
 
@@ -19,4 +23,10 @@ helm repo add bitnami https://charts.bitnami.com/bitnami
 
 8. Haga un **RollBack** de la primera versión del histórico y compruebe los cambios.
 
-9. Elimine todo.
+9. Desisntale el **Wordpress**.
+
+10. Generé las plantillas de **Kubernetes** del **Wordpress** usando **Helm** con las configuraciones del paso **No. 4**, para ello utilice el fichero de **values.yaml** anteriormente creado.
+
+11. Ahora implemente el **WordPress** basado en las plantillas generadas.
+
+12. Elimine todo.
