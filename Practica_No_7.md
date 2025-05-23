@@ -25,7 +25,7 @@ helm install my-wordpress bitnami/wordpress --set wordpressUsername=admin --set 
 
 9. Desinstale el **Wordpress**.
 
-10. Generé las plantillas de **Kubernetes** del **Wordpress** usando **Helm** con las configuraciones anteriores, para ello utilice el fichero de **values.yaml** anteriormente generado en el paso **No. 4**.
+10. Genere las plantillas de **Kubernetes** del **Wordpress** usando **Helm** con las configuraciones anteriores, para ello utilice el fichero de **values.yaml** anteriormente generado en el paso **No. 4**.
 
 11. Ahora implemente el **WordPress** basado en las plantillas generadas en el paso anterior.
 
