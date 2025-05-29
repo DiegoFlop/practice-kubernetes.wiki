@@ -1,1 +1,1 @@
-Practice Kubernetes
+Prácticas Kubernetes & Helm
