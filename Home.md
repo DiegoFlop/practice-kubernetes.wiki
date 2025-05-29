@@ -2,10 +2,10 @@
 
 Bienvenido a la colección de 20 prácticas, divididas en dos bloques:
 
-- **Prácticas 1–10:** Kubernetes puro  
+- **Prácticas 1–10:** Kubernetes  
 - **Prácticas 11–20:** Uso de Helm  
 
-Cada práctica incluye un **Problema**, una **Solución paso a paso** y un enlace para volver al índice.
+Cada práctica incluye un **Problema**, una **Solución paso a paso**.
 
 ---
 
@@ -75,7 +75,7 @@ Quieres levantar un contenedor Nginx en tu clúster de Kubernetes para servir un
    kubectl logs nginx-pod
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -116,7 +116,7 @@ El Pod Nginx está corriendo, pero no es accesible desde dentro del clúster. Ne
    wget -qO- http://nginx-service
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -170,7 +170,7 @@ Necesitas alta disponibilidad para tu aplicación Nginx, con 3 réplicas y actua
    kubectl set image deployment/nginx-deployment nginx=nginx:1.21
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -240,7 +240,7 @@ Quieres separar la configuración del contenedor, montando un archivo `app.conf`
    kubectl exec -it <nginx-pod> -- cat /etc/nginx/conf.d/app.conf
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -293,7 +293,7 @@ Tu aplicación necesita credenciales (usuario/contraseña) para conectarse a una
    kubectl exec -it <pod> -- printenv DB_USER DB_PASS
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -331,7 +331,7 @@ El Deployment `nginx-deployment` debe escalar automáticamente basado en el uso 
    while true; do md5sum /dev/zero; done
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -371,7 +371,7 @@ Quieres controlar cuántos Pods se actualizan simultáneamente y asegurar la dis
    kubectl rollout status deployment/nginx-deployment
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -406,7 +406,7 @@ La última actualización generó errores; necesitas volver a la versión anteri
    kubectl rollout status deployment/nginx-deployment
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -483,7 +483,7 @@ Tienes varios servicios (frontend y backend) en tu clúster de Minikube y deseas
    curl http://ejemplo.minikube/api
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -556,7 +556,7 @@ Tu aplicación requiere almacenamiento persistente que sobreviva al ciclo de vid
    kubectl exec -it <pod> -- df -h /usr/share/data
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -581,7 +581,7 @@ Quieres usar Helm para gestionar releases y charts, pero aún no tienes instalad
    helm version
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -606,7 +606,7 @@ Necesitas comenzar un nuevo chart para tu aplicación, pero no conoces la estruc
    tree myapp
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -632,7 +632,7 @@ Tienes tu chart en `./myapp` y quieres desplegarlo en tu clúster Kubernetes.
    kubectl get all -l app.kubernetes.io/instance=myapp-release
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -657,7 +657,7 @@ Quieres cambiar parámetros (por ejemplo, número de réplicas) sin editar el `v
    kubectl get deployment myapp-release-myapp
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -689,7 +689,7 @@ Necesitas mantener configuraciones separadas para staging y producción.
    helm get values staging-release
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -718,7 +718,7 @@ Tu aplicación depende de Redis como subchart.
    ```
 3. Verificar `charts/redis-*.tgz`.
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -753,7 +753,7 @@ Has actualizado la imagen y quieres poder revertir.
    helm status myapp-release
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -778,7 +778,7 @@ Necesitas validar tu chart antes de publicar.
    helm test myapp-release
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -809,7 +809,7 @@ Quieres instalar Redis desde Bitnami sin clonar nada.
    helm install redis bitnami/redis
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
@@ -846,6 +846,4 @@ Quieres exponer tu chart con Ingress en Minikube.
    curl http://ejemplo.minikube/
    ```
 
-[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
-
-```
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
