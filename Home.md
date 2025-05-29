@@ -78,7 +78,7 @@ Quieres levantar un contenedor Nginx en tu clúster de Kubernetes para servir un
    kubectl logs nginx-pod
    ```
 
-[[Volver al Índice](https://chatgpt.com/c/683874e1-c508-800c-a802-5d31195a1bde#%C3%ADndice)](#índice)
+[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki#índice)
 
 ---
 
