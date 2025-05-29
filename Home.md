@@ -1,9 +1,3 @@
-He preparado el documento completo con las 20 prácticas en formato Markdown para GitHub Wiki. Puedes desplegarlo aquí, y descargar el archivo al final:
-
-<details>
-<summary><strong>Mostrar contenido completo (haz clic)</strong></summary>
-
-````markdown
 # Prácticas de Kubernetes y Helm (Niveles Básico e Intermedio)
 
 Bienvenido a la colección de 20 prácticas, divididas en dos bloques:
@@ -855,5 +849,3 @@ Quieres exponer tu chart con Ingress en Minikube.
 [[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)
 
 ```
-
-</details>
