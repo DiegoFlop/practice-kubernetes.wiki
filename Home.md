@@ -119,7 +119,7 @@ El Pod Nginx está corriendo, pero no es accesible desde dentro del clúster. Ne
    wget -qO- http://nginx-service
    ```
 
-[[Volver al Índice](https://chatgpt.com/c/683874e1-c508-800c-a802-5d31195a1bde#%C3%ADndice)](#índice)
+[[Volver al Índice](https://github.com/alvarolinarescabre/practice-kubernetes/wiki)](#índice)
 
 ---
 
