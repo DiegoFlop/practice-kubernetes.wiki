@@ -8,7 +8,7 @@ Bienvenido a la colección de 20 prácticas, divididas en dos bloques:
 
 Cada práctica incluye un **Problema**, una **Solución paso a paso**.
 
-**Requisitos**: Minikube ó [Killercoda*](https://killercoda.com/)
+**Requisitos**: Minikube ó [Killercoda](https://killercoda.com/)
 
 * En el caso de **Killercoda** la práctica de Ingress se debe hacer cómo NodePort y usando el Traffic Port de la misma plataforma.
 
