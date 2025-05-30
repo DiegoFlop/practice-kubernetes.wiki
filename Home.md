@@ -75,6 +75,7 @@ Quieres levantar un contenedor Nginx en tu clúster de Kubernetes para servir un
    kubectl logs nginx-pod
    ```
 </details>
+
 [↑ Volver al Índice](#índice)
 
 ---
