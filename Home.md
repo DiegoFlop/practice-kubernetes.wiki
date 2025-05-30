@@ -1,7 +1,5 @@
 # Prácticas de Kubernetes y Helm 
 
-<br />
-
 ## (Niveles Básico e Intermedio)
 
 Bienvenido a la colección de 20 prácticas, divididas en dos bloques:
