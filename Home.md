@@ -9,7 +9,7 @@ Bienvenido a la colección de 20 prácticas, divididas en dos bloques:
 
 Cada práctica incluye un **Problema**, una **Solución paso a paso**.
 
-**NOTA**: Las prácticas se pueden hacer en [Minikube](https://minikube.sigs.k8s.io/docs/start/?arch=%2Flinux%2Fx86-64%2Fstable%2Fbinary+download) o bien en [Killercoda](https://killercoda.com/), pero en este último las prácticas de **Ingress** se debe usar **NodePort** y de **Killercoda** la opción de **Traffic Port** ubicada en el menú de la hamburguesa al lado del contador, arriba a la derecha.
+**NOTA**: Las prácticas se pueden hacer en [Minikube](https://minikube.sigs.k8s.io/docs/start/?arch=%2Flinux%2Fx86-64%2Fstable%2Fbinary+download) o bien en [Killercoda](https://killercoda.com/), pero en este último las prácticas de **Ingress** se debe usar **NodePort** y además en **Killercoda** la opción de **Traffic Port** ubicada en el menú de la hamburguesa al lado del contador, arriba a la derecha.
 
 ---
 
