@@ -1,4 +1,8 @@
-# Prácticas de Kubernetes y Helm (Niveles Básico e Intermedio)
+# Prácticas de Kubernetes y Helm 
+
+<br />
+
+## (Niveles Básico e Intermedio)
 
 Bienvenido a la colección de 20 prácticas, divididas en dos bloques:
 
@@ -40,9 +44,10 @@ Cada práctica incluye un **Problema**, una **Solución paso a paso**.
 ### Problema  
 Quieres levantar un contenedor Nginx en tu clúster de Kubernetes para servir una página estática, pero no sabes cómo crear el manifiesto ni ejecutar el comando.
 
-
 ### Solución paso a paso  
+
 <details>
+
 1. Crear el archivo del Pod (`nginx-pod.yaml`):  
    ```yaml
    apiVersion: v1
@@ -74,6 +79,7 @@ Quieres levantar un contenedor Nginx en tu clúster de Kubernetes para servir un
    ```bash
    kubectl logs nginx-pod
    ```
+
 </details>
 
 [↑ Volver al Índice](#índice)
@@ -89,6 +95,8 @@ Quieres levantar un contenedor Nginx en tu clúster de Kubernetes para servir un
 El Pod Nginx está corriendo, pero no es accesible desde dentro del clúster. Necesitas un Service de tipo ClusterIP.
 
 ### Solución paso a paso
+
+<details>
 
 1. Crear el Service (`nginx-service.yaml`):
    ```yaml
@@ -116,6 +124,8 @@ El Pod Nginx está corriendo, pero no es accesible desde dentro del clúster. Ne
    wget -qO- http://nginx-service
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -129,6 +139,8 @@ El Pod Nginx está corriendo, pero no es accesible desde dentro del clúster. Ne
 Necesitas alta disponibilidad para tu aplicación Nginx, con 3 réplicas y actualizaciones automáticas.
 
 ### Solución paso a paso
+
+<details>
 
 1. Crear el Deployment (`nginx-deployment.yaml`):
    ```yaml
@@ -169,6 +181,8 @@ Necesitas alta disponibilidad para tu aplicación Nginx, con 3 réplicas y actua
    kubectl set image deployment/nginx-deployment nginx=nginx:1.21
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -182,6 +196,8 @@ Necesitas alta disponibilidad para tu aplicación Nginx, con 3 réplicas y actua
 Quieres separar la configuración del contenedor, montando un archivo `app.conf` sin rebuild de la imagen.
 
 ### Solución paso a paso
+
+<details>
 
 1. Crear el archivo `app.conf` con este contenido:
    ```nginx
@@ -238,6 +254,8 @@ Quieres separar la configuración del contenedor, montando un archivo `app.conf`
    kubectl exec -it <nginx-pod> -- cat /etc/nginx/conf.d/app.conf
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -251,6 +269,8 @@ Quieres separar la configuración del contenedor, montando un archivo `app.conf`
 Tu aplicación necesita credenciales (usuario/contraseña) para conectarse a una base de datos sin exponerlas en texto claro.
 
 ### Solución paso a paso
+
+<details>
 
 1. Crear el Secret con las credenciales:
    ```bash
@@ -290,6 +310,8 @@ Tu aplicación necesita credenciales (usuario/contraseña) para conectarse a una
    kubectl exec -it <pod> -- printenv DB_USER DB_PASS
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -303,6 +325,8 @@ Tu aplicación necesita credenciales (usuario/contraseña) para conectarse a una
 El Deployment `nginx-deployment` debe escalar automáticamente basado en el uso de CPU.
 
 ### Solución paso a paso
+
+<details>
 
 1. Verificar que Metrics Server esté instalado:
    ```bash
@@ -327,6 +351,8 @@ El Deployment `nginx-deployment` debe escalar automáticamente basado en el uso 
    while true; do md5sum /dev/zero; done
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -340,6 +366,8 @@ El Deployment `nginx-deployment` debe escalar automáticamente basado en el uso 
 Quieres controlar cuántos Pods se actualizan simultáneamente y asegurar la disponibilidad durante una actualización.
 
 ### Solución paso a paso
+
+<details>
 
 1. Configurar la estrategia en el Deployment:
    ```yaml
@@ -366,6 +394,8 @@ Quieres controlar cuántos Pods se actualizan simultáneamente y asegurar la dis
    kubectl rollout status deployment/nginx-deployment
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -379,6 +409,8 @@ Quieres controlar cuántos Pods se actualizan simultáneamente y asegurar la dis
 La última actualización generó errores; necesitas volver a la versión anterior del Deployment.
 
 ### Solución paso a paso
+
+<details>
 
 1. Consultar el historial de revisiones:
    ```bash
@@ -400,6 +432,8 @@ La última actualización generó errores; necesitas volver a la versión anteri
    kubectl rollout status deployment/nginx-deployment
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -415,6 +449,8 @@ La última actualización generó errores; necesitas volver a la versión anteri
 Tienes varios servicios (frontend y backend) en tu clúster de Minikube y deseas un único punto de entrada HTTP con rutas basadas en la URL.
 
 ### Solución paso a paso
+
+<details>
 
 1. Habilitar el addon de Ingress en Minikube:
    ```bash
@@ -476,6 +512,8 @@ Tienes varios servicios (frontend y backend) en tu clúster de Minikube y deseas
    curl http://ejemplo.minikube/api
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -489,6 +527,8 @@ Tienes varios servicios (frontend y backend) en tu clúster de Minikube y deseas
 Tu aplicación requiere almacenamiento persistente que sobreviva al ciclo de vida de los Pods.
 
 ### Solución paso a paso
+
+<details>
 
 1. Crear PersistentVolume (`pv.yaml`):
    ```yaml
@@ -548,6 +588,8 @@ Tu aplicación requiere almacenamiento persistente que sobreviva al ciclo de vid
    kubectl exec -it <pod> -- df -h /usr/share/data
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -561,6 +603,8 @@ Tu aplicación requiere almacenamiento persistente que sobreviva al ciclo de vid
 Quieres usar Helm para gestionar releases y charts, pero aún no tienes instalado el cliente en tu máquina. Sin la CLI de Helm, no podrás interactuar con repositories ni crear o actualizar tus deployments.
 
 ### Solución paso a paso
+
+<details>
 
 1. Descargar e instalar el binario de Helm:
    ```bash
@@ -596,6 +640,8 @@ Necesitas comenzar un nuevo chart para tu aplicación, pero no conoces la estruc
    tree myapp
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -610,6 +656,8 @@ Tienes tu chart en `./myapp` y quieres desplegarlo en tu clúster Kubernetes.
 
 ### Solución paso a paso
 
+<details>
+
 1. Instalar el chart:
    ```bash
    helm install myapp-release ./myapp
@@ -620,6 +668,8 @@ Tienes tu chart en `./myapp` y quieres desplegarlo en tu clúster Kubernetes.
    helm list
    kubectl get all -l app.kubernetes.io/instance=myapp-release
    ```
+
+</details>
 
 [↑ Volver al Índice](#índice)
 
@@ -635,6 +685,8 @@ Quieres cambiar parámetros (por ejemplo, número de réplicas) sin editar el `v
 
 ### Solución paso a paso
 
+<details>
+
 1. Instalar con override:
    ```bash
    helm install myapp-release ./myapp --set replicaCount=5
@@ -644,6 +696,8 @@ Quieres cambiar parámetros (por ejemplo, número de réplicas) sin editar el `v
    ```bash
    kubectl get deployment myapp-release-myapp
    ```
+
+</details>
 
 [↑ Volver al Índice](#índice)
 
@@ -658,6 +712,8 @@ Quieres cambiar parámetros (por ejemplo, número de réplicas) sin editar el `v
 Necesitas mantener configuraciones separadas para staging y producción.
 
 ### Solución paso a paso
+
+<details>
 
 1. Crear `values-staging.yaml`:
    ```yaml
@@ -676,6 +732,8 @@ Necesitas mantener configuraciones separadas para staging y producción.
    helm get values staging-release
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -689,6 +747,8 @@ Necesitas mantener configuraciones separadas para staging y producción.
 Tu aplicación depende de Redis como subchart.
 
 ### Solución paso a paso
+
+<details>
 
 1. Editar `Chart.yaml`:
    ```yaml
@@ -705,6 +765,8 @@ Tu aplicación depende de Redis como subchart.
 
 3. Verificar `charts/redis-*.tgz`.
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -718,6 +780,8 @@ Tu aplicación depende de Redis como subchart.
 Has actualizado la imagen y quieres poder revertir.
 
 ### Solución paso a paso
+
+<details>
 
 1. Upgrade:
    ```bash
@@ -739,6 +803,8 @@ Has actualizado la imagen y quieres poder revertir.
    helm status myapp-release
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -753,6 +819,8 @@ Necesitas validar tu chart antes de publicar.
 
 ### Solución paso a paso
 
+<details>
+
 1. Lint:
    ```bash
    helm lint ./myapp
@@ -762,6 +830,8 @@ Necesitas validar tu chart antes de publicar.
    ```bash
    helm test myapp-release
    ```
+
+</details>
 
 [↑ Volver al Índice](#índice)
 
@@ -776,6 +846,8 @@ Necesitas validar tu chart antes de publicar.
 Quieres instalar Redis desde Bitnami sin clonar nada.
 
 ### Solución paso a paso
+
+<details>
 
 1. Agregar repo:
    ```bash
@@ -793,6 +865,8 @@ Quieres instalar Redis desde Bitnami sin clonar nada.
    helm install redis bitnami/redis
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
 
 ---
@@ -806,6 +880,8 @@ Quieres instalar Redis desde Bitnami sin clonar nada.
 Quieres exponer tu chart con Ingress en Minikube.
 
 ### Solución paso a paso
+
+<details>
 
 1. Habilitar Ingress en Minikube:
    ```bash
@@ -829,4 +905,7 @@ Quieres exponer tu chart con Ingress en Minikube.
    curl http://ejemplo.minikube/
    ```
 
+</details>
+
 [↑ Volver al Índice](#índice)
+
