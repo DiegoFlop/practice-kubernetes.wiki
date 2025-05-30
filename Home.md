@@ -827,4 +827,3 @@ Quieres exponer tu chart con Ingress en Minikube.
    ```
 
 [↑ Volver al Índice](#índice)
-
