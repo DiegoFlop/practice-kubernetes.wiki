@@ -40,6 +40,7 @@ Cada práctica incluye un **Problema**, una **Solución paso a paso**.
 ### Problema  
 Quieres levantar un contenedor Nginx en tu clúster de Kubernetes para servir una página estática, pero no sabes cómo crear el manifiesto ni ejecutar el comando.
 
+<details>
 ### Solución paso a paso  
 1. Crear el archivo del Pod (`nginx-pod.yaml`):  
    ```yaml
@@ -72,7 +73,7 @@ Quieres levantar un contenedor Nginx en tu clúster de Kubernetes para servir un
    ```bash
    kubectl logs nginx-pod
    ```
-
+</details>
 [↑ Volver al Índice](#índice)
 
 ---
