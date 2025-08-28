@@ -940,9 +940,9 @@ Quieres crear un usuario y grupo en Kubernetes y asignar permisos.
    ```bash
    openssl req -new -key dev-user.key -out dev-user.csr -subj "/CN=dev-user/O=developers"
    ```
- | /CN=dev-user -> El username que verá Kubernetes.
- |
- | /O=developers -> El group al que pertenecerá.
+ > /CN=dev-user -> El username que verá Kubernetes.
+ >
+ > /O=developers -> El group al que pertenecerá.
 
 3. Actualizar `/etc/hosts`:
    ```bash
