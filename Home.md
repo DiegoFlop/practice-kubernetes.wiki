@@ -35,7 +35,7 @@ Cada práctica incluye un **Problema**, una **Solución paso a paso**.
 18. [Lint y test de tu chart](#práctica-18-lint-y-test-de-tu-chart)  
 19. [Usar un repositorio de charts remoto](#práctica-19-usar-un-repositorio-de-charts-remoto)  
 20. [Desplegar un chart en Minikube con Ingress de Helm](#práctica-20-desplegar-un-chart-en-minikube-con-ingress-de-helm) 
-21. [Creación de un Usuario y Grupo en Kubernetes](#práctica-extra-desplegar-un-chart-en-minikube-con-ingress-de-helm) 
+21. [Creación de un Usuario y Grupo en Kubernetes](#práctica-extra-creación-de-un-usuario-y-grupo-en-kuberne) 
 
 ---
 
