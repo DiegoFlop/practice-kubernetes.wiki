@@ -935,14 +935,14 @@ Quieres crear un usuario y grupo en Kubernetes y asignar permisos.
 
 2. Crear el CSR:
 
-  Aquí está la magia. Usamos el CN (Common Name) para el nombre de usuario y O (Organization) para el grupo.:
+   Aquí está la magia. Usamos el CN (Common Name) para el nombre de usuario y O (Organization) para el grupo.
 
    ```bash
    openssl req -new -key dev-user.key -out dev-user.csr -subj "/CN=dev-user/O=developers"
    ```
- > /CN=dev-user -> El username que verá Kubernetes.
- >
- > /O=developers -> El group al que pertenecerá.
+   > /CN=dev-user -> El username que verá Kubernetes.
+   >
+   > /O=developers -> El group al que pertenecerá.
 
 3. Actualizar `/etc/hosts`:
    ```bash
