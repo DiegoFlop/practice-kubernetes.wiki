@@ -994,7 +994,7 @@ Crear el **usuario dev-user** en el **grupo developers**
    kubectl config set-credentials dev-user --client-certificate=dev-user.crt --client-key=dev-user.key --embed-certs=true
 
    # Crear un nuevo contexto que usa este usuario y un namespace específico
-   kubectl config set-context dev-user-context --cluster=$(kubectl config current-context | cut -d/ -f2) --namespace=default --user=dev-user
+   kubectl config set-context dev-user-context --cluster=$(kubectl config current-context | cut -d@ -f2) --namespace=default --user=dev-user
 
    # El usuario puede ahora cambiar a su contexto
    kubectl config use-context dev-user-context
@@ -1012,9 +1012,6 @@ Crear el **usuario dev-user** en el **grupo developers**
 
    # Intenta listar pods...
    kubectl get pods
-
-   # Salida esperada:
-   # Error from server (Forbidden): pods is forbidden: User "dev-user" cannot list resource "pods" in API group "" in the namespace "development"
    ```
 
    **¿Por qué?**
@@ -1030,7 +1027,6 @@ Crear el **usuario dev-user** en el **grupo developers**
    apiVersion: rbac.authorization.k8s.io/v1
    kind: Role
    metadata:
-     namespace: development
      name: developer-access
    rules:
    - apiGroups: ["", "apps"]
@@ -1048,10 +1044,9 @@ Crear el **usuario dev-user** en el **grupo developers**
    kind: RoleBinding
    metadata:
      name: developers-binding
-     namespace: development
    subjects:
    - kind: Group
-     name: developers **# ¡Aquí está la conexión!**
+     name: developers 
      apiGroup: rbac.authorization.k8s.io
    roleRef:
      kind: Role
