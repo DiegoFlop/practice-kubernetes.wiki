@@ -925,7 +925,7 @@ Quieres crear un usuario y grupo en Kubernetes y asignar permisos.
 
 <details>
 
-#Crear el usuario dev-user en el grupo developers#
+Crear el **usuario dev-user** en el **grupo developers**
 
 1. Generar la clave privada del usuario:
 
@@ -944,14 +944,145 @@ Quieres crear un usuario y grupo en Kubernetes y asignar permisos.
    >
    > /O=developers -> El group al que pertenecerá.
 
-3. Actualizar `/etc/hosts`:
+3. Enviar y Aprobar el CSR:
+
+   Crear el objeto CertificateSigningRequest en Kubernetes:
+   
+   - Necesitamos codificar el CSR en Base64 e insertarlo en un manifiesto YAML.
+
    ```bash
-   echo "$(minikube ip) ejemplo.minikube" | sudo tee -a /etc/hosts
+   cat <<EOF | kubectl apply -f -
+   apiVersion: certificates.k8s.io/v1
+   kind: CertificateSigningRequest
+   metadata:
+     name: dev-user-csr
+   spec:
+     request: $(cat dev-user.csr | base64 | tr -d '\n')
+     signerName: kubernetes.io/kube-apiserver-client
+    usages:
+    - client auth
+   EOF
    ```
 
-4. Probar acceso:
+4. Ver el estado del CSR (estará Pending):
    ```bash
-   curl http://ejemplo.minikube/
+   kubectl get csr
+   ```
+
+5. Aprobar el CSR (¡acción de administrador!):
+   ```bash
+   kubectl certificate approve dev-user-csr
+   ```
+
+   Ahora el estado pasará a **Approved**,**Issued**.
+
+6. Obtener Certificado y Configurar:
+   
+   #Configurar el Acceso del Usuario#
+
+   Extraer el certificado firmado:
+
+   ```bash
+   kubectl get csr dev-user-csr -o jsonpath='{.status.certificate}' | base64 --decode > dev-user.crt
+   ```
+
+   Ahora tenemos dev-user.key (clave privada) y dev-user.crt (certificado público firmado).
+
+7. Configurar **kubeconfig** para **dev-user**:
+   ```bash
+   # Añadir las credenciales del nuevo usuario
+   kubectl config set-credentials dev-user --client-certificate=dev-user.crt --client-key=dev-user.key --embed-certs=true
+
+   # Crear un nuevo contexto que usa este usuario y un namespace específico
+   kubectl config set-context dev-user-context --cluster=$(kubectl config current-context | cut -d/ -f2) --namespace=development --user=dev-user
+
+   # El usuario puede ahora cambiar a su contexto
+   kubectl config use-context dev-user-context
+   ```
+
+8. Probar el Acceso (y Fallar):
+   
+   ¿Qué puede hacer dev-user ahora?
+   **¡Absolutamente nada!**
+
+   Si el usuario intenta usar su nuevo contexto, obtendrá errores de permisos.
+   ```bash
+   # Cambia al nuevo contexto
+   kubectl config use-context dev-user-context
+
+   # Intenta listar pods...
+   kubectl get pods
+
+   # Salida esperada:
+   # Error from server (Forbidden): pods is forbidden: User "dev-user" cannot list resource "pods" in API group "" in the namespace "development"
+   ```
+
+   **¿Por qué?**
+   Porque solo hemos creado una identidad. No le hemos asignado ningún permiso. La política por defecto de Kubernetes es "denegar todo".
+
+9. Dar permisos al **grupo developers**:
+
+   Ahora conectamos todo con RBAC. Crearemos un Role y un RoleBinding para el grupo developers.
+
+   **developer-role.yaml**
+
+   ```yaml
+   apiVersion: rbac.authorization.k8s.io/v1
+   kind: Role
+   metadata:
+     namespace: development
+     name: developer-access
+   rules:
+   - apiGroups: ["", "apps"]
+     resources: ["pods", "deployments", "services"]
+     verbs: ["get", "list", "watch"]
+   - apiGroups: [""]
+     resources: ["pods/log"]
+     verbs: ["get", "list"]
+   ```
+
+   **developer-binding.yaml**
+
+   ```yaml
+   apiVersion: rbac.authorization.k8s.io/v1
+   kind: RoleBinding
+   metadata:
+     name: developers-binding
+     namespace: development
+   subjects:
+   - kind: Group
+     name: developers # ¡Aquí está la conexión!
+     apiGroup: rbac.authorization.k8s.io
+   roleRef:
+     kind: Role
+     name: developer-access
+     apiGroup: rbac.authorization.k8s.io
+   ```
+
+   Ahora lo aplicamos:
+   
+   ```bash
+   # Como administrador...
+   kubectl apply -f developer-role.yaml
+   kubectl apply -f developer-binding.yaml
+   ```
+
+10. Volver a Probar:
+   ```bash
+   # Como dev-user...
+   kubectl config use-context dev-user-context
+
+   kubectl get pods
+   # NAME                           READY   STATUS    RESTARTS   AGE
+   # my-app-deployment-5f8b9...     1/1     Running   0          23h
+
+   kubectl get deployments
+   # NAME                READY   UP-TO-DATE   AVAILABLE   AGE
+   # my-app-deployment   1/1     1            1           23h
+
+   # Pero no puede borrar nada...
+   kubectl delete deployment my-app-deployment
+   # Error from server (Forbidden): ...
    ```
 
 </details>
