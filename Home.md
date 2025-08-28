@@ -983,7 +983,7 @@ Crear el **usuario dev-user** en el **grupo developers**
    Extraer el certificado firmado:
 
    ```bash
-   kubectl get csr dev-user-csr -o jsonpath='{.status.certificate}' | base64 --decode > dev-user.crt
+   kubectl get csr dev-user-csr -o jsonpath='{.status.certificate}' | base64 -d > dev-user.crt
    ```
 
    Ahora tenemos dev-user.key (clave privada) y dev-user.crt (certificado público firmado).
