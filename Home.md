@@ -959,8 +959,8 @@ Crear el **usuario dev-user** en el **grupo developers**
    spec:
      request: $(cat dev-user.csr | base64 | tr -d '\n')
      signerName: kubernetes.io/kube-apiserver-client
-    usages:
-    - client auth
+     usages:
+     - client auth
    EOF
    ```
 
