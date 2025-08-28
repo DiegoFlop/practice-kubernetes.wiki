@@ -978,7 +978,7 @@ Crear el **usuario dev-user** en el **grupo developers**
 
 6. Obtener Certificado y Configurar:
    
-   #Configurar el Acceso del Usuario#
+   **Configurar el Acceso del Usuario**
 
    Extraer el certificado firmado:
 
@@ -994,7 +994,7 @@ Crear el **usuario dev-user** en el **grupo developers**
    kubectl config set-credentials dev-user --client-certificate=dev-user.crt --client-key=dev-user.key --embed-certs=true
 
    # Crear un nuevo contexto que usa este usuario y un namespace específico
-   kubectl config set-context dev-user-context --cluster=$(kubectl config current-context | cut -d/ -f2) --namespace=development --user=dev-user
+   kubectl config set-context dev-user-context --cluster=$(kubectl config current-context | cut -d/ -f2) --namespace=default --user=dev-user
 
    # El usuario puede ahora cambiar a su contexto
    kubectl config use-context dev-user-context
@@ -1051,7 +1051,7 @@ Crear el **usuario dev-user** en el **grupo developers**
      namespace: development
    subjects:
    - kind: Group
-     name: developers # ¡Aquí está la conexión!
+     name: developers **# ¡Aquí está la conexión!**
      apiGroup: rbac.authorization.k8s.io
    roleRef:
      kind: Role
@@ -1073,16 +1073,8 @@ Crear el **usuario dev-user** en el **grupo developers**
    kubectl config use-context dev-user-context
 
    kubectl get pods
-   # NAME                           READY   STATUS    RESTARTS   AGE
-   # my-app-deployment-5f8b9...     1/1     Running   0          23h
 
    kubectl get deployments
-   # NAME                READY   UP-TO-DATE   AVAILABLE   AGE
-   # my-app-deployment   1/1     1            1           23h
-
-   # Pero no puede borrar nada...
-   kubectl delete deployment my-app-deployment
-   # Error from server (Forbidden): ...
    ```
 
 </details>
