@@ -34,7 +34,8 @@ Cada práctica incluye un **Problema**, una **Solución paso a paso**.
 17. [Upgrade y rollback de un release](#práctica-17-upgrade-y-rollback-de-un-release)  
 18. [Lint y test de tu chart](#práctica-18-lint-y-test-de-tu-chart)  
 19. [Usar un repositorio de charts remoto](#práctica-19-usar-un-repositorio-de-charts-remoto)  
-20. [Desplegar un chart en Minikube con Ingress de Helm](#práctica-20-desplegar-un-chart-en-minikube-con-ingress-de-helm)  
+20. [Desplegar un chart en Minikube con Ingress de Helm](#práctica-20-desplegar-un-chart-en-minikube-con-ingress-de-helm) 
+21. [Creación de un Usuario y Grupo en Kubernetes](#práctica-extra-desplegar-un-chart-en-minikube-con-ingress-de-helm) 
 
 ---
 
@@ -909,3 +910,43 @@ Quieres exponer tu chart con Ingress en Minikube.
 
 [↑ Volver al Índice](#índice)
 
+
+---
+
+## Práctica Extra: Creación de un Usuario y Grupo en Kubernetes 
+
+**Nivel:** Intermedio
+
+### Problema
+
+Quieres exponer tu chart con Ingress en Minikube.
+
+### Solución paso a paso
+
+<details>
+
+1. Habilitar Ingress en Minikube:
+   ```bash
+   minikube addons enable ingress
+   ```
+
+2. Instalar el chart con Ingress activado:
+   ```bash
+   helm install myapp-release ./myapp \
+     --set ingress.enabled=true \
+     --set ingress.hosts[0].host=ejemplo.minikube
+   ```
+
+3. Actualizar `/etc/hosts`:
+   ```bash
+   echo "$(minikube ip) ejemplo.minikube" | sudo tee -a /etc/hosts
+   ```
+
+4. Probar acceso:
+   ```bash
+   curl http://ejemplo.minikube/
+   ```
+
+</details>
+
+[↑ Volver al Índice](#índice)
