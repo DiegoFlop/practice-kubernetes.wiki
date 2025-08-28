@@ -919,23 +919,30 @@ Quieres exponer tu chart con Ingress en Minikube.
 
 ### Problema
 
-Quieres exponer tu chart con Ingress en Minikube.
+Quieres crear un usuario y grupo en Kubernetes y asignar permisos.
 
 ### Solución paso a paso
 
 <details>
 
-1. Habilitar Ingress en Minikube:
+#Crear el usuario dev-user en el grupo developers#
+
+1. Generar la clave privada del usuario:
+
    ```bash
-   minikube addons enable ingress
+   openssl genrsa -out dev-user.key 2048
    ```
 
-2. Instalar el chart con Ingress activado:
+2. Crear el CSR:
+
+  Aquí está la magia. Usamos el CN (Common Name) para el nombre de usuario y O (Organization) para el grupo.:
+
    ```bash
-   helm install myapp-release ./myapp \
-     --set ingress.enabled=true \
-     --set ingress.hosts[0].host=ejemplo.minikube
+   openssl req -new -key dev-user.key -out dev-user.csr -subj "/CN=dev-user/O=developers"
    ```
+ -> /CN=dev-user -> El username que verá Kubernetes.
+
+ -> /O=developers -> El group al que pertenecerá.
 
 3. Actualizar `/etc/hosts`:
    ```bash
