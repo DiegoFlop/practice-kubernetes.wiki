@@ -36,7 +36,8 @@ Cada práctica incluye un **Problema**, una **Solución paso a paso**.
 19. [Usar un repositorio de charts remoto](#práctica-19-usar-un-repositorio-de-charts-remoto)
 20. [Desplegar un chart en Minikube con Ingress de Helm](#práctica-20-desplegar-un-chart-en-minikube-con-ingress-de-helm)
 21. [Creación de un Usuario y Grupo en Kubernetes](#práctica-extra-creación-de-un-usuario-y-grupo-en-kubernetes)
-22. [Instalación Reloader Operator](22-instalacion-reloader-operator)
+22. [Instalación Reloader Operator](./22-instalacion-reloader-operator)
+23. [Affinity rules](./23-reglas-de-afinidad)
 
 ---
 
