@@ -104,6 +104,7 @@ EOF
 ```
 
 5. Creamos un service de tipo Nodeport para poder comprobar la web generada
+
 ```bash
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
@@ -122,12 +123,14 @@ EOF
 ```
 
 6. Obtenemos el puerto asignado al nodeport para poder comprobar la web de NGINX
+
 ```bash
 $ k get svc
 NAME         TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)        AGE
 kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP        16d
 nginx        NodePort    10.98.75.206   <none>        80:31483/TCP   12m
 ```
+
 7. Accedemos al puerto 31487 en este caso para comprobar la web, En este momento la web debería tener un fondo azul claro
 
 8. Modificamos el Configmap anterior por este otro (solo cambiamos el color de fondo)
@@ -154,3 +157,5 @@ EOF
 
 Este es un ejemplo simple de lo que pueden permitir y facilitar el trabajo el uso de operadores.
 Hay muchos tipos de operadores, para distintos usos, desde este que es sencillo ya que solo se encarga de reiniciar deployments en caso de que algún ConfigMap o Secret cambie, hasta otros que pueden crear clusters completos de BBDD, monitorización, Backups, etc ....
+
+[↑ Volver al Índice](./Home)
